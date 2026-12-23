@@ -38,7 +38,7 @@ player = pygame.Rect(100, 300, 18, 18)
 gravity, jump_force = 0.4, -7
 vel_y = 0
 current_level, deaths = 1, 0
-game_won = True#False
+game_won = False
 game_over = False
 game_started = False  # Nouvelle variable pour l'écran d'attente
 
