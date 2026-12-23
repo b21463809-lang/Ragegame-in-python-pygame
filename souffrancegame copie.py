@@ -16,11 +16,29 @@ font = pygame.font.SysFont("Impact", 30)
 victory_font = pygame.font.SysFont("Impact", 50)
 
 # Variables
+
+import sys
+import random
+
+# Initialisation
+pygame.init()
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("100 CHANCES... ET PAS UNE DE PLUS")
+clock = pygame.time.Clock()
+pygame.mixer.init()
+game_over_sound = pygame.mixer.Sound("Fahh.mp3")
+# Couleurs
+BLACK, WHITE, RED, BLUE, GREEN = (5, 5, 5), (250, 250, 250), (255, 40, 40), (0, 150, 255), (0, 255, 100)
+font = pygame.font.SysFont("Impact", 30)
+victory_font = pygame.font.SysFont("Impact", 50)
+
+# Variables
 player = pygame.Rect(100, 300, 18, 18)
 gravity, jump_force = 0.4, -7
 vel_y = 0
 current_level, deaths = 1, 0
-game_won = False
+game_won = True#False
 game_over = False
 game_started = False  # Nouvelle variable pour l'écran d'attente
 
@@ -121,8 +139,72 @@ while True:
         pygame.quit()
         sys.exit()
     elif game_won:
-        txt = victory_font.render("VICTOIRE ! TU ES LIBRE !", True, GREEN)
-        screen.blit(txt, (WIDTH // 2 - txt.get_width() // 2, HEIGHT // 2 - 25))
+        # Fond
+        screen.fill(BLACK)
+
+        # Titre
+        title = f"VICTOIRE ! TU ES LIBRE ! {deaths} morts"
+
+        # Ajustement automatique de la taille
+        title_size = 50
+        while title_size > 15:
+            title_font = pygame.font.SysFont("Impact", title_size)
+            title_surface = title_font.render(title, True, GREEN)
+
+            if title_surface.get_width() <= WIDTH - 40:
+                break
+
+            title_size -= 1
+
+        screen.blit(
+            title_surface,
+            (WIDTH // 2 - title_surface.get_width() // 2, 65)
+        )
+
+        # Dessin ASCII
+        ascii_art = [
+            " #",
+            " ######",
+            " #",
+            " ,,,  $$$  ,,,",
+            ' ,,=$   "$$$$$"   $=,,',
+            " ,$$        $$$        $$,",
+            " *>         <*>         <*",
+            " $$         $$$         $$",
+            ' "$$        $$$        $$"',
+            '  "$$       $$$       $$"',
+            "   *#########*#########*",
+            "   *#########*#########*"
+        ]
+
+        ascii_font = pygame.font.SysFont("Courier New", 19, bold=True)
+
+        y = 160
+
+        for line in ascii_art:
+            text_surface = ascii_font.render(line, True, GREEN)
+
+            screen.blit(
+                text_surface,
+                (WIDTH // 2 - text_surface.get_width() // 2, y)
+            )
+
+            y += 23
+
+        # Citation
+        quote_font = pygame.font.SysFont("Impact", 23)
+
+        quote1 = quote_font.render("Veni, Vidi, Vici!", True, GREEN)
+        quote2 = quote_font.render(
+        "I came, I saw, I conquered!", True, GREEN
+        )
+        quote3 = quote_font.render(
+        "All Hail the Mighty", True, GREEN
+        )
+
+        screen.blit(quote1, (WIDTH // 2 - quote1.get_width() // 2, 475))
+        screen.blit(quote2, (WIDTH // 2 - quote2.get_width() // 2, 505))
+        screen.blit(quote3, (WIDTH // 2 - quote3.get_width() // 2, 535))
     else:
         # Dessin du jeu en cours
         pygame.draw.rect(screen, BLUE, player)
@@ -135,3 +217,5 @@ while True:
 
     pygame.display.flip()
     clock.tick(60)
+
+
